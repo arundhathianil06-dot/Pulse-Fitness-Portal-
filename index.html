@@ -406,5 +406,38 @@
         });
     });
     </script>
+    <script>
+document.getElementById("fitnessForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const data = {
+        name: document.getElementById("name").value,
+        weight: document.getElementById("weight").value,
+        energy: document.getElementById("energy").value,
+        sleep: document.getElementById("sleep").value
+    };
+
+    // Point this to your new PHP file
+    fetch("save_log.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => {
+        if (!response.ok) throw new Error('Network response was not ok');
+        return response.json();
+    })
+    .then(result => {
+        alert("Data successfully saved via PHP!");
+        document.getElementById("fitnessForm").reset();
+    })
+    .catch(error => {
+        alert("Error saving data");
+        console.error(error);
+    });
+});
+</script>
 </body>
 </html>
